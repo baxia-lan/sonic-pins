@@ -1,12 +1,17 @@
-load("@com_github_bazelbuild_buildtools//buildifier:def.bzl", "buildifier")
+"""
+P4 integrated network stack (already uses Bazel) — BUILD.bazel added on claude branch.
 
-package(default_visibility = ["//visibility:public"])
+This repo already uses Bazel internally (bzlmod).
+The root BUILD.bazel exposes its public targets for consumption by
+sonic-buildimage.
 
-licenses(["notice"])
+Per CLAUDE.md submodule rules: "If a submodule already uses Bazel internally
+(e.g. sonic-pins), depend on its targets directly; do not wrap it in
+rules_foreign_cc."
+"""
 
-exports_files(["LICENSE"])
+# sonic-pins exposes its own targets. Consumers should depend on those directly.
+# Example: //src/sonic-p4rt/sonic-pins/sai:sai_p4info
+#
+# No wrapper targets needed here — sonic-pins BUILD files are authoritative.
 
-buildifier(
-    name = "buildifier",
-    exclude_patterns = ["./third_party/*"],
-)
