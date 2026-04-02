@@ -1,17 +1,13 @@
-"""
-P4 integrated network stack (already uses Bazel) — BUILD.bazel added on claude branch.
+"""sonic-p4rt — P4Runtime support for SONiC.
 
-This repo already uses Bazel internally (bzlmod).
-The root BUILD.bazel exposes its public targets for consumption by
-sonic-buildimage.
-
-Per CLAUDE.md submodule rules: "If a submodule already uses Bazel internally
-(e.g. sonic-pins), depend on its targets directly; do not wrap it in
-rules_foreign_cc."
+sonic-pins (the submodule at sonic-p4rt/sonic-pins) already uses Bazel
+natively, so we depend on its targets directly per CLAUDE.md rules.
 """
 
-# sonic-pins exposes its own targets. Consumers should depend on those directly.
-# Example: //src/sonic-p4rt/sonic-pins/sai:sai_p4info
-#
-# No wrapper targets needed here — sonic-pins BUILD files are authoritative.
+package(default_visibility = ["//visibility:public"])
 
+alias(
+    name = "sonic_p4rt",
+    actual = "//src/sonic-p4rt/sonic-pins:p4rt",
+    visibility = ["//visibility:public"],
+)
